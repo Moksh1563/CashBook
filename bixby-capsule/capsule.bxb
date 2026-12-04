@@ -21,7 +21,4 @@ capsule {
   store-countries {
     all
   }
-  store-sections {
-    section (Utilities)
-  }
 }

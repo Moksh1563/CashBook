@@ -13,9 +13,7 @@ input-view {
       }
       on-submit {
         goal: EntryText
-        value-set {
-          EntryText: viv.core.FormElement(entry)
-        }
+        value: viv.core.FormElement(entry)
       }
     }
   }

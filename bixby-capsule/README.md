@@ -8,8 +8,16 @@ free-form part ("spent 120 on auto") as text, builds
 and opens the Cash Book Android app (`app.cashbook`) with it. The app does all parsing and saving.
 The capsule makes no HTTP calls and has no server.
 
-**Status: written by hand and NOT yet compiled or tested in Bixby Developer Studio.** Expect to
-fix small things Studio flags on first open.
+**Status: written by hand and NOT yet compiled or tested in Bixby Developer Studio.** The syntax
+was checked against the bixbydevelopers.com reference (December 2026), but expect to fix small
+things Studio flags on first open. Training files in particular are meant to be made in Studio;
+if they don't load, re-enter them from the table below.
+
+**Check your phone first.** Bixby 4.0 (One UI 8.5, Galaxy S26 series, March 2026) is a
+generative-AI assistant, and reports say the old Bixby Capsules have been phased out on it. The
+developer docs and Studio are still online, but on One UI 8.5 or later this capsule may not run at
+all. Check your version in Settings > About phone > Software information. If capsules don't work on
+your phone, use the mic button in the app instead: it does the same thing.
 
 ## Files
 
