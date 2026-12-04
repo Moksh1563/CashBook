@@ -50,6 +50,21 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 
 If Gradle can't find the SDK, create `local.properties` in this folder with `sdk.dir=<path to your Android SDK>`.
 
+### Signed release build
+
+Release builds are signed with a private key that is **not** in this repo. To sign one, create `keystore.properties` in this folder (it's git-ignored):
+
+```properties
+storeFile=C:/path/to/cashbook-release.jks
+storePassword=...
+keyAlias=cashbook
+keyPassword=...
+```
+
+Then run `.\gradlew.bat assembleRelease`; the APK is written to `app/build/outputs/apk/release/app-release.apk`. Without `keystore.properties`, release builds are produced unsigned.
+
+Keep a backup of the keystore and its password. Android only installs an update when it's signed with the same key, so if the key is lost, users have to uninstall (and lose their data) to get new versions.
+
 ## Tests
 
 ```sh
