@@ -7,7 +7,23 @@ import org.junit.Test
 
 class VoicePhraseParserTest {
 
-    private fun parse(text: String) = VoicePhraseParser.parse(text)
+    private fun parse(text: String, forcedType: EntryType? = null) = VoicePhraseParser.parse(text, forcedType)
+
+    @Test
+    fun `forced cash in overrides detected expense and re-picks category`() {
+        assertEquals(
+            ParsedEntry(EntryType.CASH_IN, 2000_00, "Salary", "Maid salary"),
+            parse("expense 2000 rupees for maid salary", EntryType.CASH_IN),
+        )
+    }
+
+    @Test
+    fun `forced expense overrides detected income and re-picks category`() {
+        assertEquals(
+            ParsedEntry(EntryType.EXPENSE, 500_00, "Food", "Lunch"),
+            parse("received 500 for lunch", EntryType.EXPENSE),
+        )
+    }
 
     @Test
     fun `expense with rupees and for-detail`() {

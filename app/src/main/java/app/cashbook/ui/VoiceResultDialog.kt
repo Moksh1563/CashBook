@@ -29,11 +29,12 @@ fun VoiceResultDialog(
     state: VoiceState,
     onDone: () -> Unit,
     onUndo: () -> Unit,
+    onFlipType: () -> Unit,
     onRetry: () -> Unit,
 ) {
     when (state) {
         VoiceState.Working -> Unit
-        is VoiceState.Saved -> SavedDialog(state.entry, onDone, onUndo)
+        is VoiceState.Saved -> SavedDialog(state.entry, onDone, onUndo, onFlipType)
         is VoiceState.NotUnderstood -> AlertDialog(
             onDismissRequest = onDone,
             title = { Text("Couldn't find an amount") },
@@ -54,7 +55,7 @@ fun VoiceResultDialog(
 }
 
 @Composable
-private fun SavedDialog(entry: Entry, onDone: () -> Unit, onUndo: () -> Unit) {
+private fun SavedDialog(entry: Entry, onDone: () -> Unit, onUndo: () -> Unit, onFlipType: () -> Unit) {
     val isExpense = entry.type == EntryType.EXPENSE
     AlertDialog(
         onDismissRequest = onDone,
@@ -68,6 +69,9 @@ private fun SavedDialog(entry: Entry, onDone: () -> Unit, onUndo: () -> Unit) {
                     color = if (isExpense) MaterialTheme.colorScheme.error else incomeColor(),
                 )
                 Text(listOf(entry.category, entry.note).filter { it.isNotBlank() }.joinToString(" · "))
+                TextButton(onClick = onFlipType) {
+                    Text(if (isExpense) "Make it Cash in" else "Make it Spent")
+                }
             }
         },
         confirmButton = { TextButton(onClick = onDone) { Text("Done") } },

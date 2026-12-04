@@ -13,7 +13,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import app.cashbook.data.AppDatabase
+import app.cashbook.data.Categories
 import app.cashbook.data.Entry
+import app.cashbook.data.EntryType
 import app.cashbook.domain.VoicePhraseParser
 import app.cashbook.ui.CashBookTheme
 import app.cashbook.ui.VoiceResultDialog
@@ -39,6 +41,9 @@ class VoiceEntryActivity : ComponentActivity() {
     /** True while the speech recognizer is open; its result is re-delivered after recreation. */
     private var listening = false
 
+    /** The sentence the current entry came from, used to re-pick the category when flipping type. */
+    private var lastText: String? = null
+
     private val speech = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         listening = false
         val text = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
@@ -53,6 +58,7 @@ class VoiceEntryActivity : ComponentActivity() {
                     state = state,
                     onDone = ::finish,
                     onUndo = ::undo,
+                    onFlipType = ::flipType,
                     onRetry = ::startListening,
                 )
             }
@@ -63,6 +69,7 @@ class VoiceEntryActivity : ComponentActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(KEY_LISTENING, listening)
+        outState.putString(KEY_TEXT, lastText)
         when (val current = state) {
             is VoiceState.Saved -> outState.putLong(KEY_SAVED_ID, current.entry.id)
             is VoiceState.NotUnderstood -> outState.putString(KEY_HEARD, current.heard)
@@ -73,6 +80,7 @@ class VoiceEntryActivity : ComponentActivity() {
     /** Rebuilds the dialog after recreation or process death, so no invisible window is left behind. */
     private fun restore(saved: Bundle) {
         listening = saved.getBoolean(KEY_LISTENING)
+        lastText = saved.getString(KEY_TEXT)
         val savedId = saved.getLong(KEY_SAVED_ID, NO_ID)
         val heard = saved.getString(KEY_HEARD)
         when {
@@ -116,6 +124,7 @@ class VoiceEntryActivity : ComponentActivity() {
     }
 
     private fun handleText(text: String) {
+        lastText = text
         val parsed = VoicePhraseParser.parse(text)
         if (parsed == null) {
             state = VoiceState.NotUnderstood(text)
@@ -131,6 +140,20 @@ class VoiceEntryActivity : ComponentActivity() {
         lifecycleScope.launch {
             val id = dao.insert(entry)
             state = VoiceState.Saved(entry.copy(id = id))
+        }
+    }
+
+    /** Switches the saved entry between Spent and Cash in, re-picking its category for the new type. */
+    private fun flipType() {
+        val saved = (state as? VoiceState.Saved)?.entry ?: return
+        val newType = if (saved.type == EntryType.EXPENSE) EntryType.CASH_IN else EntryType.EXPENSE
+        val category = lastText?.let { VoicePhraseParser.parse(it, newType)?.category }
+            ?: saved.category.takeIf { it in Categories.forType(newType) }
+            ?: FALLBACK_CATEGORY
+        val updated = saved.copy(type = newType, category = category)
+        lifecycleScope.launch {
+            withContext(NonCancellable) { dao.upsert(updated) }
+            state = VoiceState.Saved(updated)
         }
     }
 
@@ -151,6 +174,8 @@ class VoiceEntryActivity : ComponentActivity() {
         private const val KEY_LISTENING = "listening"
         private const val KEY_SAVED_ID = "savedId"
         private const val KEY_HEARD = "heard"
+        private const val KEY_TEXT = "text"
+        private const val FALLBACK_CATEGORY = "Other"
 
         /** Opens the voice entry flow with the microphone. */
         fun listenIntent(context: Context) = Intent(context, VoiceEntryActivity::class.java)

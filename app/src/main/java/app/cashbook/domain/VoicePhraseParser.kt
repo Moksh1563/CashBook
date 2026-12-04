@@ -88,15 +88,18 @@ object VoicePhraseParser {
     /**
      * Returns null when no amount can be picked with confidence: none found, zero, too many
      * decimals, over ₹1 crore, or several numbers and nothing says which one is the amount.
+     *
+     * [forcedType] skips type detection, e.g. when the user corrects Spent ↔ Cash in;
+     * the category is then picked for that type.
      */
-    fun parse(text: String): ParsedEntry? {
+    fun parse(text: String, forcedType: EntryType? = null): ParsedEntry? {
         val lower = text.lowercase().trim()
         val amount = pickAmount(lower) ?: return null
         val amountMinor = amount.amountMinor
 
         val rest = lower.removeRange(amount.range)
         val words = tokenize(rest)
-        val type = detectType(words, rest)
+        val type = forcedType ?: detectType(words, rest)
         val category = detectCategory(type, words)
         val note = words.filterNot { it in fillerWords }
             .joinToString(" ")
