@@ -19,6 +19,20 @@ interface EntryDao {
     @Upsert
     suspend fun upsert(entry: Entry)
 
+    /**
+     * Entries whose note or category contains [pattern] (a LIKE pattern escaped with `\`),
+     * or whose amount equals [amountMinor]. Newest first, capped for a responsive list.
+     */
+    @Query(
+        """
+        SELECT * FROM entries
+        WHERE note LIKE :pattern ESCAPE '\' OR category LIKE :pattern ESCAPE '\' OR amountMinor = :amountMinor
+        ORDER BY timestamp DESC
+        LIMIT 200
+        """
+    )
+    fun search(pattern: String, amountMinor: Long?): Flow<List<Entry>>
+
     @Query("SELECT * FROM entries WHERE id = :id")
     suspend fun findById(id: Long): Entry?
 

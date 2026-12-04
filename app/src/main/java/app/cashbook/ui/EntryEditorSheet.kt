@@ -58,6 +58,8 @@ private val dateFormat = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
 @Composable
 fun EntryEditorSheet(
     initial: Entry?,
+    /** Date for a new entry, e.g. the day being viewed. */
+    defaultDate: LocalDate = LocalDate.now(),
     onDismiss: () -> Unit,
     onSave: (Entry) -> Unit,
     onDelete: (Entry) -> Unit,
@@ -69,7 +71,7 @@ fun EntryEditorSheet(
     var amountText by remember { mutableStateOf(initial?.let { Money.toInput(it.amountMinor) } ?: "") }
     var category by remember { mutableStateOf(initial?.category ?: Categories.expense.first()) }
     var note by remember { mutableStateOf(initial?.note ?: "") }
-    var date by remember { mutableStateOf(initialDateTime?.toLocalDate() ?: LocalDate.now()) }
+    var date by remember { mutableStateOf(initialDateTime?.toLocalDate() ?: defaultDate) }
     val time = remember { initialDateTime?.toLocalTime() ?: LocalTime.now() }
     var showDatePicker by remember { mutableStateOf(false) }
     var triedSave by remember { mutableStateOf(false) }

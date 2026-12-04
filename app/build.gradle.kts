@@ -66,6 +66,9 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
+    implementation("androidx.biometric:biometric:1.1.0")
+    // biometric 1.1.0 pulls in Fragment 1.2.x, which breaks Activity Result APIs; pin a current one.
+    implementation("androidx.fragment:fragment-ktx:1.8.5")
 
     val room = "2.6.1"
     implementation("androidx.room:room-runtime:$room")

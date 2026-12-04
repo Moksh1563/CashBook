@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">Cash Book</string>
-    <string name="voice_prompt">Say e.g. “500 rupees expense for lunch”</string>
+    <string name="voice_prompt">Say e.g. “500 rupees expense for lunch”</string>
     <string name="voice_unavailable">This phone has no speech recognition app. Install or enable Google voice typing or Samsung voice input, then try again.</string>
     <string name="voice_entry">Add by voice</string>
+    <string name="lock_unavailable">Set up a fingerprint, face unlock or screen lock in your phone\'s Settings first.</string>
+    <string name="lock_try_again">Fingerprint, face or screen lock can\'t be used right now. Try again in a moment.</string>
 </resources>
