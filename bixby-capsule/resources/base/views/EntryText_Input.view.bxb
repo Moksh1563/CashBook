@@ -1,0 +1,22 @@
+// Shown only if Bixby could not capture the entry text from the utterance.
+input-view {
+  match: EntryText
+  render {
+    form {
+      elements {
+        text-input {
+          id (entry)
+          label (Entry)
+          required (true)
+          type (EntryText)
+        }
+      }
+      on-submit {
+        goal: EntryText
+        value-set {
+          EntryText: viv.core.FormElement(entry)
+        }
+      }
+    }
+  }
+}

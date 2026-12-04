@@ -1,0 +1,6 @@
+train (t-0r9p0rpkld0h6yvts3eg90yw1) {
+  utterance ("[g:CashEntryLaunch] add (income 1500 from freelance work)[v:EntryText]")
+}
+train (t-0vay3mk9hco1u5b7f7dhotcqy) {
+  utterance ("[g:CashEntryLaunch] add entry (45 rupees bus ticket)[v:EntryText]")
+}

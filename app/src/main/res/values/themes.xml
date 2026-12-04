@@ -1,4 +1,6 @@
 <resources>
     <style name="Theme.CashBook" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Voice entry floats a dialog over whatever is on screen (Bixby, home screen, the app). -->
+    <style name="Theme.CashBook.Translucent" parent="android:Theme.Translucent.NoTitleBar" />
     <color name="ic_launcher_background">#1B6E4F</color>
 </resources>

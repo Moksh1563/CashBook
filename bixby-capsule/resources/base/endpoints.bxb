@@ -1,0 +1,8 @@
+endpoints {
+  action-endpoints {
+    action-endpoint (AddCashEntry) {
+      accepted-inputs (entryText)
+      local-endpoint (AddCashEntry.js)
+    }
+  }
+}

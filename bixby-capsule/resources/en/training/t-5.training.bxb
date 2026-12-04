@@ -1,0 +1,6 @@
+train (t-5awfnlg79nxl9vbxexlya369z) {
+  utterance ("[g:CashEntryLaunch] add (500 rupees expense for lunch)[v:EntryText]")
+}
+train (t-5kaowl6vlphcgwid4t96pbron) {
+  utterance ("[g:CashEntryLaunch] add (expense of 350 for groceries)[v:EntryText]")
+}

@@ -28,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -39,10 +40,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import app.cashbook.R
+import app.cashbook.VoiceEntryActivity
 import app.cashbook.data.Entry
 import app.cashbook.data.EntryType
 import app.cashbook.domain.Money
@@ -87,11 +93,22 @@ fun CashBookApp(vm: CashBookViewModel = viewModel(factory = CashBookViewModel.Fa
             }
         },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = { editing = null; showEditor = true },
-                icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                text = { Text("Add") },
-            )
+            val context = LocalContext.current
+            Column(
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                SmallFloatingActionButton(
+                    onClick = { context.startActivity(VoiceEntryActivity.listenIntent(context)) },
+                ) {
+                    Icon(painterResource(R.drawable.ic_mic), contentDescription = stringResource(R.string.voice_entry))
+                }
+                ExtendedFloatingActionButton(
+                    onClick = { editing = null; showEditor = true },
+                    icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                    text = { Text("Add") },
+                )
+            }
         },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {

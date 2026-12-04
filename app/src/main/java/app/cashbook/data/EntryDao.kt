@@ -2,6 +2,7 @@ package app.cashbook.data
 
 import androidx.room.Dao
 import androidx.room.Delete
+import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
@@ -17,6 +18,13 @@ interface EntryDao {
 
     @Upsert
     suspend fun upsert(entry: Entry)
+
+    @Query("SELECT * FROM entries WHERE id = :id")
+    suspend fun findById(id: Long): Entry?
+
+    /** Inserts a new entry and returns its id. */
+    @Insert
+    suspend fun insert(entry: Entry): Long
 
     @Delete
     suspend fun delete(entry: Entry)

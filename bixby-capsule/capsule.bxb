@@ -1,0 +1,27 @@
+// Cash Book voice capsule (private use only).
+// TODO(namespace): replace "yournamespace" with YOUR Bixby developer namespace
+// (Bixby Developer Center > your profile / team namespace). The id must be
+// <namespace>.<name>, e.g. "mynamespace.cashbook".
+capsule {
+  id (yournamespace.cashbook)
+  version (0.1.0)
+  format (3)
+  runtime-version (9) {
+    js-runtime-version (2)
+  }
+  targets {
+    target (bixby-mobile-en-US)
+    target (bixby-mobile-en-IN)
+  }
+  capsule-imports {
+    import (viv.core) {
+      as (core)
+    }
+  }
+  store-countries {
+    all
+  }
+  store-sections {
+    section (Utilities)
+  }
+}

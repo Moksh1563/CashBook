@@ -13,6 +13,18 @@ Everything is stored on the phone. No account, no internet needed.
 - **Local currency**: amounts are shown in your phone's currency (for example ₹ on an Indian locale).
 - Light and dark theme, with Material You colours on Android 12+.
 
+### Voice entry
+
+Tap the **mic button** (above Add) and say a sentence such as:
+
+- "500 rupees expense for lunch"
+- "spent 120 on auto"
+- "received 2000 salary" / "withdrew 3000 from ATM"
+
+The entry is saved straight away, with **Undo** in the confirmation. The amount, Spent/Cash in and category are worked out from the words; the rest becomes the note. If it can't tell which number is the amount (e.g. "paid for 2 samosas 200"), it asks you to try again instead of guessing.
+
+With Bixby: say "Hi Bixby, open Cash Book", then tap the mic. For a single sentence ("Hi Bixby, in Cash Book, spent 120 on auto"), see the optional private Bixby capsule in [`bixby-capsule/`](bixby-capsule/README.md). It opens `cashbook://add?text=<sentence>`, which any automation tool can also use.
+
 ### Categories
 
 | Spent | Cash in |

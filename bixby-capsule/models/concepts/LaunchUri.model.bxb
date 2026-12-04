@@ -1,0 +1,3 @@
+text (LaunchUri) {
+  description (cashbook:// deep link that the result view punches out to)
+}

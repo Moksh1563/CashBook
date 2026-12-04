@@ -1,0 +1,12 @@
+capsule-info {
+  display-name (Cash Book)
+  developer-name (Cash Book)
+  description ("Add cash book entries by voice. Opens the Cash Book Android app.")
+  dispatch-name (Cash Book)
+  dispatch-aliases {
+    alias (Cashbook)
+  }
+  search-keywords {
+    keyword (cash book)
+  }
+}

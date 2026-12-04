@@ -1,0 +1,5 @@
+// Free-form detail spoken by the user, e.g. "500 rupees expense for lunch".
+// The capsule never parses this; the Android app does.
+text (EntryText) {
+  description (Free-form cash book entry text such as "500 rupees expense for lunch")
+}

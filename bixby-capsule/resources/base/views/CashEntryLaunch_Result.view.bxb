@@ -1,0 +1,20 @@
+// One-way punch-out to the sideloaded Android app (package app.cashbook).
+// The app must register an intent-filter for scheme "cashbook", host "add".
+result-view {
+  match : CashEntryLaunch (this)
+  message ("Opening Cash Book: #{value(this.text)}")
+  app-launch {
+    payload-uri ("#{value(this.uri)}")
+  }
+  render {
+    layout {
+      section {
+        content {
+          paragraph {
+            value ("#{value(this.text)}")
+          }
+        }
+      }
+    }
+  }
+}

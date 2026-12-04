@@ -1,0 +1,6 @@
+train (t-cqxd3yhheqdxp2dskq3ytuwbf) {
+  utterance ("[g:CashEntryLaunch] (spent 2500 on rent)[v:EntryText]")
+}
+train (t-csnvxtcflkfoz5iqjl6e6mbfk) {
+  utterance ("[g:CashEntryLaunch] (paid 999 for mobile recharge)[v:EntryText]")
+}

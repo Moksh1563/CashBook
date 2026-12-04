@@ -1,0 +1,11 @@
+structure (CashEntryLaunch) {
+  description (Result of AddCashEntry: the captured text and the app deep link)
+  property (text) {
+    type (EntryText)
+    min (Required) max (One)
+  }
+  property (uri) {
+    type (LaunchUri)
+    min (Required) max (One)
+  }
+}

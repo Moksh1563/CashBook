@@ -1,0 +1,11 @@
+action (AddCashEntry) {
+  description (Build a cashbook://add deep link from the spoken entry text)
+  type (Constructor)
+  collect {
+    input (entryText) {
+      type (EntryText)
+      min (Required) max (One)
+    }
+  }
+  output (CashEntryLaunch)
+}

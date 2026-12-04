@@ -1,0 +1,6 @@
+train (t-4mcrecdfteajw8r33z06wcuev) {
+  utterance ("[g:CashEntryLaunch] note (spent 60 on parking)[v:EntryText]")
+}
+train (t-442gaqjvchrz9szxi5ghht313) {
+  utterance ("[g:CashEntryLaunch] (got 300 cashback)[v:EntryText]")
+}

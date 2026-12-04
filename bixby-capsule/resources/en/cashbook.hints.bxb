@@ -1,0 +1,7 @@
+hints {
+  uncategorized {
+    hint ("In Cash Book, spent 120 on auto")
+    hint ("Add 500 rupees expense for lunch in Cash Book")
+    hint ("Ask Cash Book to add received 2000 salary")
+  }
+}
