@@ -4,6 +4,14 @@ A simple Android app for keeping track of cash expenses. Record the cash you spe
 
 Everything is stored on the phone. No account, no internet needed.
 
+## Download
+
+**Latest version: v1.3** · [Download CashBook-v1.3.apk](https://github.com/Moksh1563/CashBook/releases/download/v1.3/CashBook-v1.3.apk) · [Release notes](https://github.com/Moksh1563/CashBook/releases/tag/v1.3) · [All releases](https://github.com/Moksh1563/CashBook/releases)
+
+Open the link on your phone (Android 8.0 or newer), download the APK and open it to install. You may need to allow installing apps from your browser or file manager. It installs over v1.1 or v1.2 and keeps your entries; if you have v1.0, uninstall it first (this deletes its entries).
+
+This repository is private, so the links only work while you're signed in to GitHub with access to it.
+
 ## Features
 
 - **Cash in hand**: your running balance (cash in minus cash spent) across all entries.
