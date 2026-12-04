@@ -1,0 +1,4 @@
+<resources>
+    <style name="Theme.CashBook" parent="android:Theme.Material.Light.NoActionBar" />
+    <color name="ic_launcher_background">#1B6E4F</color>
+</resources>
